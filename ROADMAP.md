@@ -1,4 +1,4 @@
-# Roadmap: 4 Weeks (about 20 sessions)
+# Roadmap
 
 **Project direction:** turn this collection into a tested JavaScript algorithms toolkit with a small interactive visualizer, published on GitHub Pages.
 
@@ -39,3 +39,4 @@
 2. Do the session's tasks, one commit per task.
 3. Run tests and lint before the last commit.
 4. Push, then tick the box above.
+

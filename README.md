@@ -57,3 +57,5 @@ Requires Node.js 16+. No dependencies.
 - [Linked Lists](docs/linked-lists.md)
 - [Sorting and Searching](docs/sorting-and-searching.md)
 - [Two Pointers and Sliding Window](docs/two-pointers-and-sliding-window.md)
+
+- [What I Learned](docs/what-i-learned.md)
