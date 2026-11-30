@@ -1,43 +1,41 @@
-# Roadmap
+# Roadmap: 4 Weeks (about 20 sessions)
 
-A steady plan of about 12 weeks, one small, focused commit per session (4–5 sessions a week).
+**Project direction:** turn this collection into a tested JavaScript algorithms toolkit with a small interactive visualizer, published on GitHub Pages.
 
-## Phase 1: Foundations (Weeks 1–2)
-- Add `node:assert` tests for the existing 20 solutions (one commit per topic folder)
-- Add a GitHub Actions workflow that runs `npm test`
-- Add a complexity cheat-sheet to each `docs/` note
+**Flexible pace:** sessions are numbered S1 to S20, not tied to calendar days. Take breaks when needed (exams, etc.) and continue with the next unchecked session. Each session takes about 1.5–2 hours and produces 2–4 small commits.
 
-## Phase 2: Trees (Weeks 3–4)
-- Inorder, preorder and postorder traversal
-- Maximum depth, invert binary tree
-- Validate BST, lowest common ancestor
-- Level-order traversal (BFS)
+**How we work:** say "next" and the next unchecked session gets done: code, tests, commits. Commits use the real date they are made.
 
-## Phase 3: Graphs (Weeks 5–6)
-- BFS and DFS on adjacency lists
-- Number of islands, connected components
-- Course schedule (topological sort)
-- Shortest path in an unweighted graph
+## Week 1: Tests and Tooling
+- [ ] S1 Test runner setup, tests for hashing and array problems
+- [ ] S2 Tests for stacks, queues and linked lists
+- [ ] S3 Tests for sorting, searching and two pointers
+- [ ] S4 GitHub Actions CI, README badge, complexity cheat-sheets
 
-## Phase 4: Dynamic Programming (Weeks 7–9)
-- Climbing stairs, house robber
-- Coin change, longest increasing subsequence
-- Longest common subsequence, edit distance
-- Knapsack variants
+## Week 2: Structure and Quality
+- [ ] S5 `src/index.js` exports, ESLint and Prettier
+- [ ] S6 JSDoc types, `CONTRIBUTING.md`, issue templates
+- [ ] S7 CLI (`node cli.js two-sum "[2,7,11,15]" 9`) with tests
+- [ ] S8 Trees: node class, traversals, depth, invert
 
-## Phase 5: Heaps, Backtracking, Tries (Weeks 10–11)
-- Kth largest element, top-K frequent
-- Subsets, permutations, combination sum
-- Trie: insert and search
+## Week 3: New Topics
+- [ ] S9 Trees: level-order, validate BST, lowest common ancestor, tests and notes
+- [ ] S10 Graphs: BFS, DFS, connected components
+- [ ] S11 Graphs: number of islands, course schedule, tests and notes
+- [ ] S12 Dynamic programming: climbing stairs, house robber, coin change
+- [ ] S13 Dynamic programming: LIS, LCS, tests and notes
+- [ ] S14 Backtracking: subsets, permutations, tests
 
-## Phase 6: Polish (Week 12)
-- Review notes, fix naming and formatting
-- Add a linter and formatter config
-- Update README tables and the practice log
+## Week 4: Visualizer and Release
+- [ ] S15 `site/` scaffold, layout and styling
+- [ ] S16 Sorting visualizer (bubble, merge, quick)
+- [ ] S17 Binary search and BFS/DFS visualizers
+- [ ] S18 Deploy to GitHub Pages with Actions
+- [ ] S19 Screenshots, README polish, docs index
+- [ ] S20 Final review, tag `v1.0.0`, release notes
 
 ## Per-session routine
-1. Solve one problem (about 30–45 minutes).
-2. Add the solution file, with examples and complexity notes.
-3. Add or update the test.
-4. Update the README table or topic note.
-5. Commit with a clear message, for example `Add course schedule using topological sort`.
+1. Run `npm test` (start green).
+2. Do the session's tasks, one commit per task.
+3. Run tests and lint before the last commit.
+4. Push, then tick the box above.
