@@ -28,7 +28,8 @@ function productExceptSelf(nums) {
     out[i] *= right;
     right *= nums[i];
   }
-  return out;
+  // `+ 0` turns a possible -0 (zero times a negative) into plain 0.
+  return out.map((v) => v + 0);
 }
 
 console.log(productExceptSelf([1, 2, 3, 4])); // [24,12,8,6]
