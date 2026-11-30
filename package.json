@@ -1,0 +1,9 @@
+﻿{
+  "name": "js-problem-solving",
+  "version": "1.0.0",
+  "description": "Classic data-structure and algorithm exercises in JavaScript, grouped by topic.",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "start": "node run-all.js", "test": "node run-all.js" },
+  "engines": { "node": ">=16" }
+}
