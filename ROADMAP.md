@@ -7,10 +7,10 @@
 **How we work:** say "next" and the next unchecked session gets done: code, tests, commits. Commits use the real date they are made.
 
 ## Week 1: Tests and Tooling
-- [ ] S1 Test runner setup, tests for hashing and array problems
-- [ ] S2 Tests for stacks, queues and linked lists
-- [ ] S3 Tests for sorting, searching and two pointers
-- [ ] S4 GitHub Actions CI, README badge, complexity cheat-sheets
+- [x] S1 Test runner setup, tests for hashing and array problems
+- [x] S2 Tests for stacks, queues and linked lists
+- [x] S3 Tests for sorting, searching and two pointers
+- [x] S4 GitHub Actions CI, README badge, complexity cheat-sheets
 
 ## Week 2: Structure and Quality
 - [ ] S5 `src/index.js` exports, ESLint and Prettier

@@ -30,11 +30,11 @@ A summary of the concepts practiced in this repository and the skills it builds.
 - Documenting each solution with the problem, approach, and complexity
 - Running every solution through a single script
 - Keeping notes in `docs/` and a practice log
+- Automated testing with Node's built-in test runner (`node --test` and `node:assert`)
+- Continuous integration with GitHub Actions across Node 18, 20, and 22
 
 ## Still to learn
 See [ROADMAP.md](../ROADMAP.md) for the planned topics:
-- Automated testing with Node's built-in test runner
-- Continuous integration with GitHub Actions
 - Linting and formatting (ESLint, Prettier)
 - Trees, graphs, dynamic programming, and backtracking
 - Building a small interactive visualizer with HTML, CSS, and JavaScript
