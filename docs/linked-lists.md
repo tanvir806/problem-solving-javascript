@@ -12,3 +12,11 @@
 
 ## Complexity reminder
 A traversal generally takes O(n) time. Reversing a list iteratively uses O(1) auxiliary space.
+
+## Complexity cheat-sheet
+
+| Problem | Approach | Time | Space |
+|---|---|---|---|
+| Reverse Linked List | Iterative pointer reversal | O(n) | O(1) |
+| Merge Two Sorted Lists | Dummy head, splice nodes | O(n + m) | O(1) |
+

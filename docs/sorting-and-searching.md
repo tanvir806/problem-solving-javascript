@@ -12,3 +12,14 @@
 - Merge Sort
 - Bubble Sort and Quick Sort
 - Merge Intervals
+
+## Complexity cheat-sheet
+
+| Problem | Approach | Time | Space |
+|---|---|---|---|
+| Binary Search | Halve the search range | O(log n) | O(1) |
+| Merge Sort | Divide and conquer | O(n log n) | O(n) |
+| Bubble Sort | Repeated adjacent swaps | O(n^2) | O(1) |
+| Quick Sort | Partition around a pivot | O(n log n) average, O(n^2) worst | O(log n) average |
+| Merge Intervals | Sort, then merge | O(n log n) | O(n) |
+

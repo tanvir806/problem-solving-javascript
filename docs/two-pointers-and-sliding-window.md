@@ -11,3 +11,12 @@
 - Rotate Array
 - Move Zeroes
 - Longest Substring Without Repeating Characters
+
+## Complexity cheat-sheet
+
+| Problem | Approach | Time | Space |
+|---|---|---|---|
+| Valid Palindrome | Converging pointers | O(n) | O(1) |
+| Move Zeroes | Write pointer, in place | O(n) | O(1) |
+| Longest Substring Without Repeating | Sliding window with last-seen index | O(n) | O(min(n, alphabet)) |
+

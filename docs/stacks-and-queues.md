@@ -13,3 +13,13 @@
 - Min Stack
 - Queue Using Stacks
 - Daily Temperatures
+
+## Complexity cheat-sheet
+
+| Problem | Approach | Time | Space |
+|---|---|---|---|
+| Valid Parentheses | Stack of open brackets | O(n) | O(n) |
+| Min Stack | Parallel stack of minimums | O(1) per operation | O(n) |
+| Queue Using Stacks | In/out stacks | push O(1), pop/peek amortized O(1) | O(n) |
+| Daily Temperatures | Monotonic stack | O(n) | O(n) |
+
