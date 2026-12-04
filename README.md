@@ -1,5 +1,7 @@
 ﻿# JavaScript Problem Solving
 
+[![CI](https://github.com/tanvir806/problem-solving-javascript/actions/workflows/ci.yml/badge.svg)](https://github.com/tanvir806/problem-solving-javascript/actions/workflows/ci.yml) ![Node](https://img.shields.io/badge/node-%3E%3D18-3c873a?logo=node.js&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-blue)
+
 Twenty classic data-structure and algorithm problems solved in plain JavaScript, grouped by topic. Every file states the problem, the approach, a couple of runnable examples, and the time/space complexity.
 
 ## Structure
