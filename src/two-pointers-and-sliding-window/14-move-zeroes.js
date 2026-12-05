@@ -23,6 +23,8 @@ function moveZeroes(nums) {
   return nums;
 }
 
-console.log(moveZeroes([0, 1, 0, 3, 12])); // [1,3,12,0,0]
+if (require.main === module) {
+  console.log(moveZeroes([0, 1, 0, 3, 12])); // [1,3,12,0,0]
+}
 
 module.exports = moveZeroes;

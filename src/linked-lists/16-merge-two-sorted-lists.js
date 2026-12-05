@@ -35,13 +35,15 @@ function mergeTwoLists(a, b) {
   return dummy.next;
 }
 
-const build = (arr) => arr.reduceRight((next, v) => new ListNode(v, next), null);
-const toArray = (node) => {
-  const out = [];
-  for (; node; node = node.next) out.push(node.val);
-  return out;
-};
+if (require.main === module) {
+  const build = (arr) => arr.reduceRight((next, v) => new ListNode(v, next), null);
+  const toArray = (node) => {
+    const out = [];
+    for (; node; node = node.next) out.push(node.val);
+    return out;
+  };
 
-console.log(toArray(mergeTwoLists(build([1, 2, 4]), build([1, 3, 4])))); // [1,1,2,3,4,4]
+  console.log(toArray(mergeTwoLists(build([1, 2, 4]), build([1, 3, 4])))); // [1,1,2,3,4,4]
+}
 
 module.exports = { ListNode, mergeTwoLists };

@@ -28,6 +28,8 @@ function merge(a, b) {
   return out.concat(a.slice(i), b.slice(j));
 }
 
-console.log(mergeSort([5, 2, 4, 7, 1, 3, 2, 6]));
+if (require.main === module) {
+  console.log(mergeSort([5, 2, 4, 7, 1, 3, 2, 6]));
+}
 
 module.exports = mergeSort;

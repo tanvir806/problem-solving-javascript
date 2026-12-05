@@ -26,7 +26,9 @@ function isValid(s) {
   return stack.length === 0;
 }
 
-console.log(isValid("()[]{}")); // true
-console.log(isValid("(]")); // false
+if (require.main === module) {
+  console.log(isValid("()[]{}")); // true
+  console.log(isValid("(]")); // false
+}
 
 module.exports = isValid;

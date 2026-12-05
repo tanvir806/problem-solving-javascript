@@ -36,13 +36,15 @@ class MinStack {
   }
 }
 
-const s = new MinStack();
-s.push(-2);
-s.push(0);
-s.push(-3);
-console.log(s.getMin()); // -3
-s.pop();
-console.log(s.top()); // 0
-console.log(s.getMin()); // -2
+if (require.main === module) {
+  const s = new MinStack();
+  s.push(-2);
+  s.push(0);
+  s.push(-3);
+  console.log(s.getMin()); // -3
+  s.pop();
+  console.log(s.top()); // 0
+  console.log(s.getMin()); // -2
+}
 
 module.exports = MinStack;

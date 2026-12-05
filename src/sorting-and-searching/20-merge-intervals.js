@@ -26,6 +26,15 @@ function merge(intervals) {
   return result;
 }
 
-console.log(merge([[1, 3], [2, 6], [8, 10], [15, 18]])); // [[1,6],[8,10],[15,18]]
+if (require.main === module) {
+  console.log(
+    merge([
+      [1, 3],
+      [2, 6],
+      [8, 10],
+      [15, 18],
+    ])
+  ); // [[1,6],[8,10],[15,18]]
+}
 
 module.exports = merge;

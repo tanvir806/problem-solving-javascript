@@ -30,13 +30,15 @@ function reverseList(head) {
   return prev;
 }
 
-let list = new ListNode(1, new ListNode(2, new ListNode(3)));
-let r = reverseList(list);
-const out = [];
-while (r) {
-  out.push(r.val);
-  r = r.next;
+if (require.main === module) {
+  const list = new ListNode(1, new ListNode(2, new ListNode(3)));
+  let r = reverseList(list);
+  const out = [];
+  while (r) {
+    out.push(r.val);
+    r = r.next;
+  }
+  console.log(out); // [3, 2, 1]
 }
-console.log(out); // [3, 2, 1]
 
 module.exports = { ListNode, reverseList };

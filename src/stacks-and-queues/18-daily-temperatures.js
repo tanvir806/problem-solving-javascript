@@ -26,6 +26,8 @@ function dailyTemperatures(temps) {
   return answer;
 }
 
-console.log(dailyTemperatures([73, 74, 75, 71, 69, 72, 76, 73]));
+if (require.main === module) {
+  console.log(dailyTemperatures([73, 74, 75, 71, 69, 72, 76, 73]));
+}
 
 module.exports = dailyTemperatures;

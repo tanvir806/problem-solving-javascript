@@ -41,11 +41,13 @@ class MyQueue {
   }
 }
 
-const q = new MyQueue();
-q.push(1);
-q.push(2);
-console.log(q.peek()); // 1
-console.log(q.pop()); // 1
-console.log(q.empty()); // false
+if (require.main === module) {
+  const q = new MyQueue();
+  q.push(1);
+  q.push(2);
+  console.log(q.peek()); // 1
+  console.log(q.pop()); // 1
+  console.log(q.empty()); // false
+}
 
 module.exports = MyQueue;

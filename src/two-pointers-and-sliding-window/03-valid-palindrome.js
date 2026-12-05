@@ -27,7 +27,9 @@ function isPalindrome(s) {
   return true;
 }
 
-console.log(isPalindrome("A man, a plan, a canal: Panama")); // true
-console.log(isPalindrome("race a car")); // false
+if (require.main === module) {
+  console.log(isPalindrome("A man, a plan, a canal: Panama")); // true
+  console.log(isPalindrome("race a car")); // false
+}
 
 module.exports = isPalindrome;

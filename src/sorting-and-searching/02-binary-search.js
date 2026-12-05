@@ -24,7 +24,9 @@ function search(nums, target) {
   return -1;
 }
 
-console.log(search([-1, 0, 3, 5, 9, 12], 9)); // 4
-console.log(search([-1, 0, 3, 5, 9, 12], 2)); // -1
+if (require.main === module) {
+  console.log(search([-1, 0, 3, 5, 9, 12], 9)); // 4
+  console.log(search([-1, 0, 3, 5, 9, 12], 2)); // -1
+}
 
 module.exports = search;

@@ -39,8 +39,10 @@ function quickSort(arr) {
   return [...quickSort(less), ...equal, ...quickSort(greater)];
 }
 
-const data = [64, 34, 25, 12, 22, 11, 90];
-console.log(bubbleSort(data)); // [11,12,22,25,34,64,90]
-console.log(quickSort(data)); // [11,12,22,25,34,64,90]
+if (require.main === module) {
+  const data = [64, 34, 25, 12, 22, 11, 90];
+  console.log(bubbleSort(data)); // [11,12,22,25,34,64,90]
+  console.log(quickSort(data)); // [11,12,22,25,34,64,90]
+}
 
 module.exports = { bubbleSort, quickSort };

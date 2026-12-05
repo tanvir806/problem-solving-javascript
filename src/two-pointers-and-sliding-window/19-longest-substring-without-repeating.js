@@ -26,8 +26,10 @@ function lengthOfLongestSubstring(s) {
   return best;
 }
 
-console.log(lengthOfLongestSubstring("abcabcbb")); // 3
-console.log(lengthOfLongestSubstring("bbbbb")); // 1
-console.log(lengthOfLongestSubstring("pwwkew")); // 3
+if (require.main === module) {
+  console.log(lengthOfLongestSubstring("abcabcbb")); // 3
+  console.log(lengthOfLongestSubstring("bbbbb")); // 1
+  console.log(lengthOfLongestSubstring("pwwkew")); // 3
+}
 
 module.exports = lengthOfLongestSubstring;

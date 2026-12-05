@@ -32,6 +32,8 @@ function productExceptSelf(nums) {
   return out.map((v) => v + 0);
 }
 
-console.log(productExceptSelf([1, 2, 3, 4])); // [24,12,8,6]
+if (require.main === module) {
+  console.log(productExceptSelf([1, 2, 3, 4])); // [24,12,8,6]
+}
 
 module.exports = productExceptSelf;
