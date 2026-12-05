@@ -2,10 +2,24 @@
   "name": "js-problem-solving",
   "version": "1.0.0",
   "description": "Classic data-structure and algorithm exercises in JavaScript, grouped by topic.",
+  "main": "src/index.js",
   "private": true,
   "license": "MIT",
-  "scripts": { "start": "node run-all.js", "test": "node --test \"tests/**/*.test.js\"","examples": "node run-all.js" },
-  "engines": { "node": ">=16" }
+  "scripts": {
+    "start": "node run-all.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "examples": "node run-all.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  }
 }
-
-

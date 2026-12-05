@@ -22,5 +22,8 @@ test("mergeTwoLists merges two sorted lists", () => {
 test("mergeTwoLists handles empty and uneven lists", () => {
   assert.equal(mergeTwoLists(null, null), null);
   assert.deepEqual(toArray(mergeTwoLists(null, fromArray([0]))), [0]);
-  assert.deepEqual(toArray(mergeTwoLists(fromArray([1]), fromArray([2, 3, 4, 5]))), [1, 2, 3, 4, 5]);
+  assert.deepEqual(
+    toArray(mergeTwoLists(fromArray([1]), fromArray([2, 3, 4, 5]))),
+    [1, 2, 3, 4, 5]
+  );
 });

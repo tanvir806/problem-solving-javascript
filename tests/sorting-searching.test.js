@@ -20,13 +20,7 @@ test("binary search returns -1 when target is absent", () => {
 });
 
 test("sorting algorithms match built-in numeric sort", () => {
-  const cases = [
-    [],
-    [1],
-    [5, 2, 9, 1, 5, 6],
-    [3, -1, 0, -5, 8, 3],
-    [4, 3, 2, 1],
-  ];
+  const cases = [[], [1], [5, 2, 9, 1, 5, 6], [3, -1, 0, -5, 8, 3], [4, 3, 2, 1]];
 
   for (const input of cases) {
     const expected = [...input].sort((a, b) => a - b);
@@ -38,11 +32,36 @@ test("sorting algorithms match built-in numeric sort", () => {
 
 test("merge combines overlapping and touching intervals", () => {
   assert.deepEqual(
-    merge([[1, 3], [2, 6], [8, 10], [15, 18]]),
-    [[1, 6], [8, 10], [15, 18]]
+    merge([
+      [1, 3],
+      [2, 6],
+      [8, 10],
+      [15, 18],
+    ]),
+    [
+      [1, 6],
+      [8, 10],
+      [15, 18],
+    ]
   );
-  assert.deepEqual(merge([[1, 4], [4, 5]]), [[1, 5]]);
-  assert.deepEqual(merge([[5, 7], [1, 3], [2, 4]]), [[1, 4], [5, 7]]);
+  assert.deepEqual(
+    merge([
+      [1, 4],
+      [4, 5],
+    ]),
+    [[1, 5]]
+  );
+  assert.deepEqual(
+    merge([
+      [5, 7],
+      [1, 3],
+      [2, 4],
+    ]),
+    [
+      [1, 4],
+      [5, 7],
+    ]
+  );
 });
 
 test("merge handles empty and single interval inputs", () => {

@@ -7,7 +7,10 @@ const files = fs
   .readdirSync(root, { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .flatMap((d) =>
-    fs.readdirSync(path.join(root, d.name)).filter((f) => /^\d{2}-.*\.js$/.test(f)).map((f) => d.name + "/" + f)
+    fs
+      .readdirSync(path.join(root, d.name))
+      .filter((f) => /^\d{2}-.*\.js$/.test(f))
+      .map((f) => d.name + "/" + f)
   )
   .sort((a, b) => path.basename(a).localeCompare(path.basename(b)));
 
