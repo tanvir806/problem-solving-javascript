@@ -7,18 +7,21 @@
 **How we work:** say "next" and the next unchecked session gets done: code, tests, commits. Commits use the real date they are made.
 
 ## Week 1: Tests and Tooling
+
 - [x] S1 Test runner setup, tests for hashing and array problems
 - [x] S2 Tests for stacks, queues and linked lists
 - [x] S3 Tests for sorting, searching and two pointers
 - [x] S4 GitHub Actions CI, README badge, complexity cheat-sheets
 
 ## Week 2: Structure and Quality
-- [ ] S5 `src/index.js` exports, ESLint and Prettier
+
+- [x] S5 `src/index.js` exports, ESLint and Prettier
 - [ ] S6 JSDoc types, `CONTRIBUTING.md`, issue templates
 - [ ] S7 CLI (`node cli.js two-sum "[2,7,11,15]" 9`) with tests
 - [ ] S8 Trees: node class, traversals, depth, invert
 
 ## Week 3: New Topics
+
 - [ ] S9 Trees: level-order, validate BST, lowest common ancestor, tests and notes
 - [ ] S10 Graphs: BFS, DFS, connected components
 - [ ] S11 Graphs: number of islands, course schedule, tests and notes
@@ -27,6 +30,7 @@
 - [ ] S14 Backtracking: subsets, permutations, tests
 
 ## Week 4: Visualizer and Release
+
 - [ ] S15 `site/` scaffold, layout and styling
 - [ ] S16 Sorting visualizer (bubble, merge, quick)
 - [ ] S17 Binary search and BFS/DFS visualizers
@@ -35,8 +39,8 @@
 - [ ] S20 Final review, tag `v1.0.0`, release notes
 
 ## Per-session routine
+
 1. Run `npm test` (start green).
 2. Do the session's tasks, one commit per task.
 3. Run tests and lint before the last commit.
 4. Push, then tick the box above.
-
