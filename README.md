@@ -2,30 +2,66 @@
 
 [![CI](https://github.com/tanvir806/problem-solving-javascript/actions/workflows/ci.yml/badge.svg)](https://github.com/tanvir806/problem-solving-javascript/actions/workflows/ci.yml) ![Node](https://img.shields.io/badge/node-%3E%3D18-3c873a?logo=node.js&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-Twenty classic data-structure and algorithm problems solved in plain JavaScript, grouped by topic. Every file states the problem, the approach, a couple of runnable examples, and the time/space complexity.
+A growing collection of classic data-structure and algorithm solutions in plain JavaScript, grouped by topic with unit tests, complexity notes, and CI checks.
+
+## Topic Progress
+
+| Topic                              | Solved | Status     | Notes                                                                         |
+| ---------------------------------- | -----: | ---------- | ----------------------------------------------------------------------------- |
+| Arrays & Hashing                   |      7 | ✅ Done    | [arrays-and-hashing.md](docs/arrays-and-hashing.md)                           |
+| Two Pointers & Sliding Window      |      3 | ✅ Done    | [two-pointers-and-sliding-window.md](docs/two-pointers-and-sliding-window.md) |
+| Stacks & Queues                    |      4 | ✅ Done    | [stacks-and-queues.md](docs/stacks-and-queues.md)                             |
+| Linked Lists                       |      2 | ✅ Done    | [linked-lists.md](docs/linked-lists.md)                                       |
+| Sorting & Searching                |      4 | ✅ Done    | [sorting-and-searching.md](docs/sorting-and-searching.md)                     |
+| Trees                              |      0 | 🔜 Planned | See [ROADMAP.md](ROADMAP.md)                                                  |
+| Graphs                             |      0 | 🔜 Planned | See [ROADMAP.md](ROADMAP.md)                                                  |
+| Dynamic Programming & Backtracking |      0 | 🔜 Planned | See [ROADMAP.md](ROADMAP.md)                                                  |
+
+## Usage
+
+Import any solution directly from `src/index.js`:
+
+```js
+const { twoSum, mergeSort, MinStack } = require("./src");
+
+twoSum([2, 7, 11, 15], 9); // [0, 1]
+mergeSort([5, 2, 4, 1, 3]); // [1, 2, 3, 4, 5]
+
+const stack = new MinStack();
+stack.push(3);
+stack.push(1);
+stack.getMin(); // 1
+```
+
+## Run & Develop
+
+```bash
+npm install
+npm test              # run unit tests (node --test)
+npm run examples      # run every solution file's built-in examples
+npm run lint          # check code with ESLint
+npm run format:check  # verify formatting with Prettier
+```
+
+Requires Node.js 18+. Solutions have zero runtime dependencies (ESLint and Prettier are dev-only).
 
 ## Structure
 
 ```text
 src/
+  index.js                         barrel exports for all solutions
   arrays-and-hashing/
   two-pointers-and-sliding-window/
   stacks-and-queues/
   linked-lists/
   sorting-and-searching/
-docs/            topic notes (patterns and takeaways)
-run-all.js       runs every solution
-PRACTICE-LOG.md  topic-wise study log
+tests/                             unit tests (node:test + node:assert)
+docs/                              topic notes, complexity tables, takeaways
+run-all.js                         runs every solution's example block
+PRACTICE-LOG.md                    topic-wise study log
+ROADMAP.md                         upcoming topics and milestones
+CHANGELOG.md                       project history by milestone
 ```
-
-## Run
-
-```bash
-node src/arrays-and-hashing/01-two-sum.js
-npm test            # or: node run-all.js
-```
-
-Requires Node.js 16+. No dependencies.
 
 ## Problems
 
@@ -52,12 +88,9 @@ Requires Node.js 16+. No dependencies.
 |  19 | Longest Substring Without Repeating Characters (Medium) | Two Pointers & Sliding Window | [19-longest-substring-without-repeating.js](src/two-pointers-and-sliding-window/19-longest-substring-without-repeating.js) |
 |  20 | Merge Intervals (Medium)                                | Sorting & Searching           | [20-merge-intervals.js](src/sorting-and-searching/20-merge-intervals.js)                                                   |
 
-## Notes
-
-- [Arrays and Hashing](docs/arrays-and-hashing.md)
-- [Stacks and Queues](docs/stacks-and-queues.md)
-- [Linked Lists](docs/linked-lists.md)
-- [Sorting and Searching](docs/sorting-and-searching.md)
-- [Two Pointers and Sliding Window](docs/two-pointers-and-sliding-window.md)
+## Docs & Links
 
 - [What I Learned](docs/what-i-learned.md)
+- [Practice Log](PRACTICE-LOG.md)
+- [Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
