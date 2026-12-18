@@ -12,6 +12,9 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(1) extra (output array not counted)
+ *
+ * @param {number[]} nums
+ * @returns {number[]}
  */
 function productExceptSelf(nums) {
   const n = nums.length;

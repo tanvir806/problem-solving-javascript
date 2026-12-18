@@ -12,6 +12,9 @@
  *
  * Time Complexity:  O(n log n) (dominated by sorting)
  * Space Complexity: O(n)
+ *
+ * @param {number[][]} intervals
+ * @returns {number[][]}
  */
 function merge(intervals) {
   if (!intervals.length) return [];

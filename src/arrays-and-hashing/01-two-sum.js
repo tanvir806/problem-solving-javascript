@@ -13,6 +13,10 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(n)
+ *
+ * @param {number[]} nums
+ * @param {number} target
+ * @returns {number[]}
  */
 function twoSum(nums, target) {
   const seen = new Map();

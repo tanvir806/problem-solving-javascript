@@ -16,6 +16,7 @@ class MyQueue {
     this.outStack = [];
   }
 
+  /** @param {number} x */
   push(x) {
     this.inStack.push(x);
   }
@@ -26,16 +27,19 @@ class MyQueue {
     }
   }
 
+  /** @returns {number} */
   pop() {
     this._shift();
     return this.outStack.pop();
   }
 
+  /** @returns {number} */
   peek() {
     this._shift();
     return this.outStack[this.outStack.length - 1];
   }
 
+  /** @returns {boolean} */
   empty() {
     return !this.inStack.length && !this.outStack.length;
   }

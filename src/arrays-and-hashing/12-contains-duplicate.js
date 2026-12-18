@@ -10,6 +10,9 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(n)
+ *
+ * @param {number[]} nums
+ * @returns {boolean}
  */
 function containsDuplicate(nums) {
   const seen = new Set();

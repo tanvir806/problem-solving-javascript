@@ -12,6 +12,9 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(1)
+ *
+ * @param {string} s
+ * @returns {boolean}
  */
 function isPalindrome(s) {
   const isAlnum = (c) => /[a-z0-9]/i.test(c);

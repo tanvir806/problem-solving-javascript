@@ -12,6 +12,9 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(min(n, alphabet size))
+ *
+ * @param {string} s
+ * @returns {number}
  */
 function lengthOfLongestSubstring(s) {
   const last = new Map();

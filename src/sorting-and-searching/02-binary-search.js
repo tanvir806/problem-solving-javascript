@@ -11,6 +11,10 @@
  *
  * Time Complexity:  O(log n)
  * Space Complexity: O(1)
+ *
+ * @param {number[]} nums
+ * @param {number} target
+ * @returns {number}
  */
 function search(nums, target) {
   let lo = 0;

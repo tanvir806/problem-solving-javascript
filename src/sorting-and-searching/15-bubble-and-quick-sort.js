@@ -15,6 +15,10 @@
  *   Time: O(n log n) average, O(n^2) worst (bad pivots)
  *   Space: O(log n) recursion on average (this version uses O(n) for clarity)
  */
+/**
+ * @param {number[]} input
+ * @returns {number[]}
+ */
 function bubbleSort(input) {
   const arr = [...input];
   for (let i = 0; i < arr.length - 1; i++) {
@@ -30,6 +34,10 @@ function bubbleSort(input) {
   return arr;
 }
 
+/**
+ * @param {number[]} arr
+ * @returns {number[]}
+ */
 function quickSort(arr) {
   if (arr.length <= 1) return arr;
   const pivot = arr[Math.floor(arr.length / 2)];

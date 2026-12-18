@@ -12,6 +12,9 @@
  *
  * Time Complexity:  O(n) (each index is pushed and popped once)
  * Space Complexity: O(n)
+ *
+ * @param {number[]} temps
+ * @returns {number[]}
  */
 function dailyTemperatures(temps) {
   const answer = new Array(temps.length).fill(0);

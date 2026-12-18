@@ -11,6 +11,9 @@
  *
  * Time Complexity:  O(n log n) in best, average and worst case
  * Space Complexity: O(n)
+ *
+ * @param {number[]} arr
+ * @returns {number[]}
  */
 function mergeSort(arr) {
   if (arr.length <= 1) return arr;

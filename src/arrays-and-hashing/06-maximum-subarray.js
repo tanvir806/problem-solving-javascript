@@ -12,6 +12,9 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(1)
+ *
+ * @param {number[]} nums
+ * @returns {number}
  */
 function maxSubArray(nums) {
   let best = nums[0];

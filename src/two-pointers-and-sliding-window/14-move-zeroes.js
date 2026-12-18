@@ -11,6 +11,9 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(1)
+ *
+ * @param {number[]} nums
+ * @returns {number[]}
  */
 function moveZeroes(nums) {
   let write = 0;

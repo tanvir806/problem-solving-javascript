@@ -11,6 +11,10 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(1)
+ *
+ * @param {number[]} nums
+ * @param {number} k
+ * @returns {number[]}
  */
 function rotate(nums, k) {
   const n = nums.length;

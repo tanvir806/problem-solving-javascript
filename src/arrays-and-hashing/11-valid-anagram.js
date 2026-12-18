@@ -11,6 +11,10 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(k), k = number of distinct characters (O(1) for a-z)
+ *
+ * @param {string} s
+ * @param {string} t
+ * @returns {boolean}
  */
 function isAnagram(s, t) {
   if (s.length !== t.length) return false;

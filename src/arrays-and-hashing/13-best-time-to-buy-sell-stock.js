@@ -11,6 +11,9 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(1)
+ *
+ * @param {number[]} prices
+ * @returns {number}
  */
 function maxProfit(prices) {
   let minPrice = Infinity;

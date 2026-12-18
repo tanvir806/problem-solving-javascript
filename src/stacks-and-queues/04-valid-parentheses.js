@@ -12,6 +12,9 @@
  *
  * Time Complexity:  O(n)
  * Space Complexity: O(n)
+ *
+ * @param {string} s
+ * @returns {boolean}
  */
 function isValid(s) {
   const pairs = { ")": "(", "]": "[", "}": "{" };

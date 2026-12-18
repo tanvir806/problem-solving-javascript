@@ -16,6 +16,7 @@ class MinStack {
     this.mins = [];
   }
 
+  /** @param {number} val */
   push(val) {
     this.stack.push(val);
     const m = this.mins.length ? Math.min(val, this.mins[this.mins.length - 1]) : val;
@@ -27,10 +28,12 @@ class MinStack {
     return this.stack.pop();
   }
 
+  /** @returns {number} */
   top() {
     return this.stack[this.stack.length - 1];
   }
 
+  /** @returns {number} */
   getMin() {
     return this.mins[this.mins.length - 1];
   }

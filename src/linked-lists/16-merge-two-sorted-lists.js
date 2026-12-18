@@ -18,6 +18,11 @@ class ListNode {
   }
 }
 
+/**
+ * @param {ListNode | null} a
+ * @param {ListNode | null} b
+ * @returns {ListNode | null}
+ */
 function mergeTwoLists(a, b) {
   const dummy = new ListNode(0);
   let tail = dummy;

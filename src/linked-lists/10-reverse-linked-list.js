@@ -18,6 +18,10 @@ class ListNode {
   }
 }
 
+/**
+ * @param {ListNode | null} head
+ * @returns {ListNode | null}
+ */
 function reverseList(head) {
   let prev = null;
   let cur = head;
