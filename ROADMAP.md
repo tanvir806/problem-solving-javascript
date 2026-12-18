@@ -16,7 +16,7 @@
 ## Week 2: Structure and Quality
 
 - [x] S5 `src/index.js` exports, ESLint and Prettier
-- [ ] S6 JSDoc types, `CONTRIBUTING.md`, issue templates
+- [x] S6 JSDoc types, `CONTRIBUTING.md`, issue templates
 - [ ] S7 CLI (`node cli.js two-sum "[2,7,11,15]" 9`) with tests
 - [ ] S8 Trees: node class, traversals, depth, invert
 

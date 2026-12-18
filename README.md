@@ -93,4 +93,5 @@ CHANGELOG.md                       project history by milestone
 - [What I Learned](docs/what-i-learned.md)
 - [Practice Log](PRACTICE-LOG.md)
 - [Roadmap](ROADMAP.md)
+- [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)

@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 - MIT `LICENSE` file.
 - ESLint (flat config) and Prettier setup with `lint`, `format`, and `format:check` scripts.
 - Topic progress table and library usage examples in `README.md`.
+- JSDoc `@param` and `@returns` type annotations across all 20 solutions.
+- `CONTRIBUTING.md` along with GitHub issue and pull request templates.
 
 ### Changed
 
