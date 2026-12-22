@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Algorithms Visualizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>JS Algorithms Visualizer</h1>
+          <p class="subtitle">
+            Interactive walkthroughs for classic data structures and algorithms
+          </p>
+        </div>
+      </div>
+      <nav class="topbar-links" aria-label="Project links">
+        <a
+          href="https://github.com/tanvir806/problem-solving-javascript"
+          target="_blank"
+          rel="noreferrer"
+          class="ghost-link"
+        >
+          GitHub Repository ↗
+        </a>
+      </nav>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Algorithm picker">
+        <div class="panel-header">
+          <h2>Algorithms</h2>
+          <span id="algo-count" class="pill">6</span>
+        </div>
+        <div class="category-filters" role="tablist" aria-label="Filter by topic">
+          <button type="button" class="chip is-active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="sorting">Sorting</button>
+          <button type="button" class="chip" data-filter="searching">Searching</button>
+          <button type="button" class="chip" data-filter="stacks">Stacks &amp; Queues</button>
+        </div>
+        <ul id="algo-list" class="algo-list"></ul>
+      </aside>
+
+      <main class="main-panel">
+        <section class="toolbar" aria-label="Playback controls">
+          <div class="control-group">
+            <button type="button" id="btn-run" class="btn btn-primary">Run</button>
+            <button type="button" id="btn-step" class="btn">Step</button>
+            <button type="button" id="btn-reset" class="btn">Reset</button>
+            <button type="button" id="btn-sample" class="btn">New Sample</button>
+          </div>
+
+          <div class="speed-group">
+            <label for="speed-slider">Speed</label>
+            <input
+              type="range"
+              id="speed-slider"
+              min="1"
+              max="5"
+              step="1"
+              value="3"
+              aria-label="Animation speed"
+            />
+            <span id="speed-label" class="mono">1.0x</span>
+          </div>
+
+          <div class="metrics" aria-live="polite">
+            <div class="metric">
+              <span class="metric-label">Steps</span>
+              <strong id="metric-steps" class="mono">0</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Comparisons</span>
+              <strong id="metric-comparisons" class="mono">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-card" aria-labelledby="active-title">
+          <div class="stage-header">
+            <div>
+              <span id="active-category" class="topic-tag">Sorting</span>
+              <h2 id="active-title">Merge Sort</h2>
+            </div>
+            <ul class="legend" aria-label="Color legend">
+              <li><span class="swatch swatch-default"></span>Default</li>
+              <li><span class="swatch swatch-compare"></span>Comparing</li>
+              <li><span class="swatch swatch-active"></span>Active</li>
+              <li><span class="swatch swatch-done"></span>Sorted / Found</li>
+            </ul>
+          </div>
+
+          <div id="stage" class="stage" role="region" aria-label="Visualization canvas"></div>
+
+          <div id="status-banner" class="status-banner" aria-live="polite"></div>
+        </section>
+
+        <section class="info-grid" aria-label="Algorithm details">
+          <article class="info-card">
+            <h3>How It Works</h3>
+            <p id="algo-summary"></p>
+            <a id="algo-source" class="source-link mono" href="#" target="_blank" rel="noreferrer">
+              View solution in src/
+            </a>
+          </article>
+
+          <article class="info-card">
+            <h3>Complexity</h3>
+            <dl class="complexity-list">
+              <div>
+                <dt>Best Time</dt>
+                <dd id="comp-best" class="mono"></dd>
+              </div>
+              <div>
+                <dt>Average Time</dt>
+                <dd id="comp-avg" class="mono"></dd>
+              </div>
+              <div>
+                <dt>Worst Time</dt>
+                <dd id="comp-worst" class="mono"></dd>
+              </div>
+              <div>
+                <dt>Extra Space</dt>
+                <dd id="comp-space" class="mono"></dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

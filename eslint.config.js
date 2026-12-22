@@ -20,4 +20,13 @@ module.exports = [
       eqeqeq: ["error", "always"],
     },
   },
+  {
+    files: ["site/**/*.js"],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
+    },
+  },
 ];
