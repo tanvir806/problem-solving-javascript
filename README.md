@@ -33,6 +33,17 @@ stack.push(1);
 stack.getMin(); // 1
 ```
 
+## Command Line
+
+Try any solution without writing code:
+
+```bash
+node cli.js list
+node cli.js two-sum "[2,7,11,15]" 9      # [0,1]
+node cli.js merge-sort "[5,2,4,1,3]"     # [1,2,3,4,5]
+node cli.js is-palindrome racecar        # true
+```
+
 ## Run & Develop
 
 ```bash

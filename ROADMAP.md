@@ -17,7 +17,7 @@
 
 - [x] S5 `src/index.js` exports, ESLint and Prettier
 - [x] S6 JSDoc types, `CONTRIBUTING.md`, issue templates
-- [ ] S7 CLI (`node cli.js two-sum "[2,7,11,15]" 9`) with tests
+- [x] S7 CLI (`node cli.js two-sum "[2,7,11,15]" 9`) with tests
 - [ ] S8 Trees: node class, traversals, depth, invert
 
 ## Week 3: New Topics
