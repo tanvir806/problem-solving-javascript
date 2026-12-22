@@ -67,7 +67,9 @@ src/
   linked-lists/
   sorting-and-searching/
 tests/                             unit tests (node:test + node:assert)
+site/                              interactive dark-theme visualizer UI
 docs/                              topic notes, complexity tables, takeaways
+cli.js                             command-line runner for individual problems
 run-all.js                         runs every solution's example block
 PRACTICE-LOG.md                    topic-wise study log
 ROADMAP.md                         upcoming topics and milestones

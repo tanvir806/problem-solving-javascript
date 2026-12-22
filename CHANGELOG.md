@@ -13,6 +13,7 @@ All notable changes to this project are documented here.
 - JSDoc `@param` and `@returns` type annotations across all 20 solutions.
 - `CONTRIBUTING.md` along with GitHub issue and pull request templates.
 - Command-line interface (`cli.js`) with `list` and per-problem commands, plus tests.
+- Dark-theme visualizer scaffold (`site/`) with topic filter chips, algorithm picker, playback toolbar, and shared stage styles.
 
 ### Changed
 
