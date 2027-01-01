@@ -131,9 +131,270 @@ function traceBubbleSort(input) {
   return frames;
 }
 
+/**
+ * Produces step-by-step animation frames for Merge Sort (in-place auxiliary merge).
+ * @param {number[]} input
+ */
+function traceMergeSort(input) {
+  const arr = [...input];
+  const n = arr.length;
+  const sorted = new Set();
+  const frames = [];
+  let comparisons = 0;
+  let writes = 0;
+
+  frames.push(
+    createSnapshot(arr, {
+      message: `Ready to sort ${n} elements with Merge Sort.`,
+    })
+  );
+
+  function mergeRange(lo, mid, hi) {
+    const left = arr.slice(lo, mid + 1);
+    const right = arr.slice(mid + 1, hi + 1);
+    const isFinalPass = lo === 0 && hi === n - 1;
+    let i = 0;
+    let j = 0;
+    let k = lo;
+
+    while (i < left.length && j < right.length) {
+      comparisons++;
+      frames.push(
+        createSnapshot(arr, {
+          comparing: [lo + i, mid + 1 + j],
+          range: [lo, hi],
+          sorted,
+          comparisons,
+          writes,
+          message: `Merge [${lo}..${hi}]: compare ${left[i]} and ${right[j]}.`,
+        })
+      );
+
+      let chosen;
+      if (left[i] <= right[j]) {
+        chosen = left[i++];
+      } else {
+        chosen = right[j++];
+      }
+
+      arr[k] = chosen;
+      writes++;
+      if (isFinalPass) sorted.add(k);
+
+      frames.push(
+        createSnapshot(arr, {
+          active: [k],
+          range: [lo, hi],
+          sorted,
+          comparisons,
+          writes,
+          message: `Write ${chosen} into index ${k}.`,
+        })
+      );
+      k++;
+    }
+
+    while (i < left.length) {
+      const chosen = left[i++];
+      arr[k] = chosen;
+      writes++;
+      if (isFinalPass) sorted.add(k);
+      frames.push(
+        createSnapshot(arr, {
+          active: [k],
+          range: [lo, hi],
+          sorted,
+          comparisons,
+          writes,
+          message: `Copy remaining left value ${chosen} into index ${k}.`,
+        })
+      );
+      k++;
+    }
+
+    while (j < right.length) {
+      const chosen = right[j++];
+      arr[k] = chosen;
+      writes++;
+      if (isFinalPass) sorted.add(k);
+      frames.push(
+        createSnapshot(arr, {
+          active: [k],
+          range: [lo, hi],
+          sorted,
+          comparisons,
+          writes,
+          message: `Copy remaining right value ${chosen} into index ${k}.`,
+        })
+      );
+      k++;
+    }
+  }
+
+  function sortRange(lo, hi) {
+    if (lo >= hi) return;
+    const mid = Math.floor((lo + hi) / 2);
+    sortRange(lo, mid);
+    sortRange(mid + 1, hi);
+    mergeRange(lo, mid, hi);
+  }
+
+  sortRange(0, n - 1);
+
+  for (let idx = 0; idx < n; idx++) sorted.add(idx);
+  frames.push(
+    createSnapshot(arr, {
+      sorted,
+      comparisons,
+      writes,
+      message: `Merge Sort finished in ${comparisons} comparisons and ${writes} writes.`,
+    })
+  );
+
+  return frames;
+}
+
+/**
+ * Produces step-by-step animation frames for Quick Sort (Lomuto partition).
+ * @param {number[]} input
+ */
+function traceQuickSort(input) {
+  const arr = [...input];
+  const n = arr.length;
+  const sorted = new Set();
+  const frames = [];
+  let comparisons = 0;
+  let writes = 0;
+
+  frames.push(
+    createSnapshot(arr, {
+      message: `Ready to sort ${n} elements with Quick Sort.`,
+    })
+  );
+
+  function quick(lo, hi) {
+    if (lo > hi) return;
+    if (lo === hi) {
+      sorted.add(lo);
+      frames.push(
+        createSnapshot(arr, {
+          sorted,
+          comparisons,
+          writes,
+          message: `Single element ${arr[lo]} at index ${lo} is in final position.`,
+        })
+      );
+      return;
+    }
+
+    const pivot = arr[hi];
+    let store = lo;
+
+    frames.push(
+      createSnapshot(arr, {
+        active: [hi],
+        range: [lo, hi],
+        sorted,
+        comparisons,
+        writes,
+        message: `Partition [${lo}..${hi}] using pivot ${pivot} (index ${hi}).`,
+      })
+    );
+
+    for (let j = lo; j < hi; j++) {
+      comparisons++;
+      frames.push(
+        createSnapshot(arr, {
+          comparing: [j, hi],
+          active: [store],
+          range: [lo, hi],
+          sorted,
+          comparisons,
+          writes,
+          message: `Compare ${arr[j]} (index ${j}) against pivot ${pivot}.`,
+        })
+      );
+
+      if (arr[j] <= pivot) {
+        if (store !== j) {
+          const a = arr[store];
+          const b = arr[j];
+          arr[store] = b;
+          arr[j] = a;
+          writes += 2;
+
+          frames.push(
+            createSnapshot(arr, {
+              active: [store, j],
+              comparing: [hi],
+              range: [lo, hi],
+              sorted,
+              comparisons,
+              writes,
+              message: `Swap ${b} and ${a} to move ≤ pivot left of boundary ${store + 1}.`,
+            })
+          );
+        }
+        store++;
+      }
+    }
+
+    if (store !== hi) {
+      const a = arr[store];
+      arr[store] = arr[hi];
+      arr[hi] = a;
+      writes += 2;
+    }
+
+    sorted.add(store);
+    frames.push(
+      createSnapshot(arr, {
+        active: [store],
+        range: [lo, hi],
+        sorted,
+        comparisons,
+        writes,
+        message: `Pivot ${pivot} locked into its final index ${store}.`,
+      })
+    );
+
+    quick(lo, store - 1);
+    quick(store + 1, hi);
+  }
+
+  quick(0, n - 1);
+
+  for (let idx = 0; idx < n; idx++) sorted.add(idx);
+  frames.push(
+    createSnapshot(arr, {
+      sorted,
+      comparisons,
+      writes,
+      message: `Quick Sort finished in ${comparisons} comparisons and ${writes} writes.`,
+    })
+  );
+
+  return frames;
+}
+
+/**
+ * Dispatches to the matching sorting trace generator by algorithm ID.
+ * @param {string} algoId
+ * @param {number[]} input
+ */
+function getSortingTrace(algoId, input) {
+  if (algoId === "bubble-sort") return traceBubbleSort(input);
+  if (algoId === "merge-sort") return traceMergeSort(input);
+  if (algoId === "quick-sort") return traceQuickSort(input);
+  return null;
+}
+
 const SortingTraces = {
   buildSample,
   traceBubbleSort,
+  traceMergeSort,
+  traceQuickSort,
+  getSortingTrace,
 };
 
 if (typeof window !== "undefined") {
