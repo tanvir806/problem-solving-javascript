@@ -48,9 +48,31 @@
         <section class="toolbar" aria-label="Playback controls">
           <div class="control-group">
             <button type="button" id="btn-run" class="btn btn-primary">Run</button>
-            <button type="button" id="btn-step" class="btn">Step</button>
+            <button type="button" id="btn-back" class="btn" title="Step backward">Back</button>
+            <button type="button" id="btn-step" class="btn" title="Step forward">Step</button>
             <button type="button" id="btn-reset" class="btn">Reset</button>
             <button type="button" id="btn-sample" class="btn">New Sample</button>
+          </div>
+
+          <div id="sorting-controls" class="dataset-controls" aria-label="Dataset settings">
+            <label for="preset-select">
+              Preset
+              <select id="preset-select" class="select-input">
+                <option value="random">Random</option>
+                <option value="nearly-sorted">Nearly Sorted</option>
+                <option value="reversed">Reversed</option>
+                <option value="duplicates">Duplicates</option>
+              </select>
+            </label>
+            <label for="size-select">
+              Size
+              <select id="size-select" class="select-input">
+                <option value="8">8</option>
+                <option value="12" selected>12</option>
+                <option value="16">16</option>
+                <option value="24">24</option>
+              </select>
+            </label>
           </div>
 
           <div class="speed-group">
@@ -76,6 +98,10 @@
               <span class="metric-label">Comparisons</span>
               <strong id="metric-comparisons" class="mono">0</strong>
             </div>
+            <div class="metric">
+              <span class="metric-label">Writes</span>
+              <strong id="metric-writes" class="mono">0</strong>
+            </div>
           </div>
         </section>
 
@@ -91,6 +117,18 @@
               <li><span class="swatch swatch-active"></span>Active</li>
               <li><span class="swatch swatch-done"></span>Sorted / Found</li>
             </ul>
+          </div>
+
+          <div
+            id="progress-track"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Playback progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="progress-fill" class="progress-fill"></div>
           </div>
 
           <div id="stage" class="stage" role="region" aria-label="Visualization canvas"></div>
@@ -132,6 +170,7 @@
       </main>
     </div>
 
+    <script src="./sorting.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>
