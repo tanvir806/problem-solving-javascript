@@ -22,7 +22,7 @@
 ## Visualizer
 
 - [x] S8 `site/` scaffold: dark theme layout, header, algorithm picker, shared styles
-- [ ] S9 Sorting visualizer: animated bars for bubble, merge and quick sort, speed slider, step counter
+- [x] S9 Sorting visualizer: animated bars for bubble, merge and quick sort, speed slider, step counter
 - [ ] S10 Binary search visualizer: highlighted low, mid and high pointers with step-by-step explanation
 - [ ] S11 Stack and queue visualizer: push, pop and valid-parentheses walkthrough
 - [ ] S12 Deploy to GitHub Pages with Actions, add the live demo link to README and the repo About section

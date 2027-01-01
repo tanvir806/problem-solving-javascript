@@ -14,6 +14,7 @@ All notable changes to this project are documented here.
 - `CONTRIBUTING.md` along with GitHub issue and pull request templates.
 - Command-line interface (`cli.js`) with `list` and per-problem commands, plus tests.
 - Dark-theme visualizer scaffold (`site/`) with topic filter chips, algorithm picker, playback toolbar, and shared stage styles.
+- Interactive sorting visualizer (`site/sorting.js`) with animated bar playback for Bubble, Merge, and Quick Sort, dataset presets/sizes, clickable progress scrubber, live speed slider, and step/comparison/write counters.
 
 ### Changed
 
