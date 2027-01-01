@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { ALGORITHMS, SPEED_LABELS, randomBars } = require("../site/app");
+const { ALGORITHMS, SPEED_LABELS, SPEED_DELAYS, randomBars } = require("../site/app");
 
 test("visualizer catalog entries point to real solution files", () => {
   assert.ok(ALGORITHMS.length >= 6);
@@ -24,4 +24,5 @@ test("randomBars generates bounded numeric samples", () => {
     assert.ok(value >= 12 && value <= 96);
   }
   assert.equal(SPEED_LABELS[3], "1.0x");
+  assert.ok(SPEED_DELAYS[1] > SPEED_DELAYS[3] && SPEED_DELAYS[3] > SPEED_DELAYS[5]);
 });

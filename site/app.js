@@ -1,5 +1,9 @@
 "use strict";
 
+const sortingEngine =
+  (typeof window !== "undefined" && window.SortingTraces) ||
+  (typeof require === "function" ? require("./sorting") : null);
+
 const REPO_BASE = "https://github.com/tanvir806/problem-solving-javascript/blob/main/";
 
 const ALGORITHMS = [
@@ -79,7 +83,18 @@ const SPEED_LABELS = {
   5: "2.5x",
 };
 
+const SPEED_DELAYS = {
+  1: 480,
+  2: 310,
+  3: 185,
+  4: 100,
+  5: 42,
+};
+
 function randomBars(count = 12) {
+  if (sortingEngine && typeof sortingEngine.buildSample === "function") {
+    return sortingEngine.buildSample(count, "random");
+  }
   const values = [];
   for (let i = 0; i < count; i++) {
     values.push(12 + Math.floor(Math.random() * 84));
@@ -92,7 +107,13 @@ function initVisualizerApp(doc) {
     filter: "all",
     selectedId: ALGORITHMS[0].id,
     speed: 3,
+    size: 12,
+    preset: "random",
     sampleBars: [42, 76, 23, 58, 91, 34, 65, 19, 83, 49, 28, 70],
+    frames: [],
+    stepIndex: 0,
+    timerId: null,
+    maxBarValue: 96,
   };
 
   const els = {
@@ -113,7 +134,14 @@ function initVisualizerApp(doc) {
     speedLabel: doc.getElementById("speed-label"),
     metricSteps: doc.getElementById("metric-steps"),
     metricComparisons: doc.getElementById("metric-comparisons"),
+    metricWrites: doc.getElementById("metric-writes"),
+    sortingControls: doc.getElementById("sorting-controls"),
+    presetSelect: doc.getElementById("preset-select"),
+    sizeSelect: doc.getElementById("size-select"),
+    progressTrack: doc.getElementById("progress-track"),
+    progressFill: doc.getElementById("progress-fill"),
     btnRun: doc.getElementById("btn-run"),
+    btnBack: doc.getElementById("btn-back"),
     btnStep: doc.getElementById("btn-step"),
     btnReset: doc.getElementById("btn-reset"),
     btnSample: doc.getElementById("btn-sample"),
@@ -123,47 +151,80 @@ function initVisualizerApp(doc) {
     return ALGORITHMS.find((a) => a.id === state.selectedId) || ALGORITHMS[0];
   }
 
-  function renderSidebar() {
-    const visible =
-      state.filter === "all" ? ALGORITHMS : ALGORITHMS.filter((a) => a.category === state.filter);
-
-    els.algoCount.textContent = String(visible.length);
-    els.algoList.innerHTML = "";
-
-    for (const algo of visible) {
-      const li = doc.createElement("li");
-      const btn = doc.createElement("button");
-      btn.type = "button";
-      btn.className = "algo-btn" + (algo.id === state.selectedId ? " is-selected" : "");
-      btn.innerHTML = `<span>${algo.title}</span><span class="algo-meta">${algo.complexity.avg}</span>`;
-      btn.addEventListener("click", () => {
-        state.selectedId = algo.id;
-        renderSidebar();
-        renderActiveAlgorithm();
-      });
-      li.appendChild(btn);
-      els.algoList.appendChild(li);
-    }
+  function isSortingActive() {
+    return Boolean(sortingEngine && getSelected().category === "sorting");
   }
 
-  function renderPreviewStage(algo) {
-    els.stage.innerHTML = "";
+  function stopPlayback() {
+    if (state.timerId !== null) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+    els.btnRun.textContent = "Run";
+    els.btnRun.classList.remove("is-running");
+  }
 
-    if (algo.previewType === "bars") {
-      const wrap = doc.createElement("div");
-      wrap.className = "preview-bars";
-      const max = Math.max(...state.sampleBars);
-      state.sampleBars.forEach((val, idx) => {
+  function updateProgressUI(current, total) {
+    const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+    if (els.progressFill) els.progressFill.style.width = `${pct}%`;
+    if (els.progressTrack) els.progressTrack.setAttribute("aria-valuenow", String(pct));
+  }
+
+  function renderSortingFrame(frame) {
+    const count = frame.array.length;
+    let wrap = els.stage.querySelector(".preview-bars");
+
+    if (!wrap || wrap.children.length !== count) {
+      els.stage.innerHTML = "";
+      wrap = doc.createElement("div");
+      wrap.className = "preview-bars" + (count >= 20 ? " is-compact" : "");
+      for (let i = 0; i < count; i++) {
         const bar = doc.createElement("div");
-        bar.className = "bar" + (idx === 3 || idx === 4 ? " is-compare" : "");
-        bar.style.height = `${Math.max(18, Math.round((val / max) * 100))}%`;
-        bar.textContent = String(val);
+        bar.className = "bar";
         wrap.appendChild(bar);
-      });
+      }
       els.stage.appendChild(wrap);
-      return;
+    } else {
+      wrap.classList.toggle("is-compact", count >= 20);
     }
 
+    const activeSet = new Set(frame.active);
+    const compareSet = new Set(frame.comparing);
+    const sortedSet = new Set(frame.sorted);
+    const max = state.maxBarValue;
+    const bars = wrap.children;
+
+    for (let idx = 0; idx < count; idx++) {
+      const val = frame.array[idx];
+      const bar = bars[idx];
+      let cls = "bar";
+
+      if (activeSet.has(idx)) cls += " is-active";
+      else if (compareSet.has(idx)) cls += " is-compare";
+      else if (sortedSet.has(idx)) cls += " is-done";
+
+      if (frame.range && !sortedSet.has(idx) && (idx < frame.range[0] || idx > frame.range[1])) {
+        cls += " is-dimmed";
+      }
+
+      bar.className = cls;
+      bar.style.height = `${Math.max(14, Math.round((val / max) * 100))}%`;
+      bar.textContent = String(val);
+    }
+
+    const totalSteps = Math.max(0, state.frames.length - 1);
+    els.metricSteps.textContent = `${state.stepIndex} / ${totalSteps}`;
+    els.metricComparisons.textContent = String(frame.comparisons);
+    if (els.metricWrites) els.metricWrites.textContent = String(frame.writes);
+    updateProgressUI(state.stepIndex, totalSteps);
+    els.statusBanner.textContent = frame.message;
+
+    if (els.btnBack) els.btnBack.disabled = state.stepIndex <= 0;
+    els.btnStep.disabled = state.stepIndex >= totalSteps;
+  }
+
+  function renderNonSortingPreview(algo) {
+    els.stage.innerHTML = "";
     const row = doc.createElement("div");
     row.className = "cell-row";
     const items =
@@ -186,10 +247,20 @@ function initVisualizerApp(doc) {
       row.appendChild(cell);
     });
     els.stage.appendChild(row);
+
+    els.metricSteps.textContent = "0";
+    els.metricComparisons.textContent = "0";
+    if (els.metricWrites) els.metricWrites.textContent = "0";
+    updateProgressUI(0, 0);
+    if (els.btnBack) els.btnBack.disabled = true;
+    els.btnStep.disabled = false;
+    els.statusBanner.textContent = `Ready — ${algo.title} preview loaded. Interactive walkthrough arrives in S10–S11.`;
   }
 
-  function renderActiveAlgorithm() {
+  function loadActiveTrace() {
+    stopPlayback();
     const algo = getSelected();
+
     els.activeCategory.textContent = algo.categoryLabel;
     els.activeTitle.textContent = algo.title;
     els.summary.textContent = algo.summary;
@@ -201,11 +272,80 @@ function initVisualizerApp(doc) {
     els.compWorst.textContent = algo.complexity.worst;
     els.compSpace.textContent = algo.complexity.space;
 
-    els.metricSteps.textContent = "0";
-    els.metricComparisons.textContent = "0";
+    const sorting = isSortingActive();
+    if (els.sortingControls) els.sortingControls.hidden = !sorting;
 
-    renderPreviewStage(algo);
-    els.statusBanner.textContent = `Ready — ${algo.title} preview loaded. Step-by-step playback connects in upcoming visualizer sessions.`;
+    if (sorting) {
+      state.maxBarValue = Math.max(1, ...state.sampleBars);
+      state.frames = sortingEngine.getSortingTrace(algo.id, state.sampleBars) || [];
+      state.stepIndex = 0;
+      if (state.frames.length) {
+        renderSortingFrame(state.frames[0]);
+      }
+    } else {
+      state.frames = [];
+      state.stepIndex = 0;
+      renderNonSortingPreview(algo);
+    }
+  }
+
+  function startTimer() {
+    const delay = SPEED_DELAYS[state.speed] || 185;
+    if (state.timerId !== null) clearInterval(state.timerId);
+    state.timerId = setInterval(() => {
+      if (state.stepIndex < state.frames.length - 1) {
+        state.stepIndex++;
+        renderSortingFrame(state.frames[state.stepIndex]);
+      }
+      if (state.stepIndex >= state.frames.length - 1) {
+        stopPlayback();
+      }
+    }, delay);
+  }
+
+  function toggleRun() {
+    if (!isSortingActive()) {
+      const algo = getSelected();
+      els.statusBanner.textContent = `Run selected for ${algo.title} (${SPEED_LABELS[state.speed]}). Walkthrough lands in S10–S11.`;
+      return;
+    }
+
+    if (state.timerId !== null) {
+      stopPlayback();
+      return;
+    }
+
+    if (state.stepIndex >= state.frames.length - 1) {
+      state.stepIndex = 0;
+      renderSortingFrame(state.frames[0]);
+    }
+
+    els.btnRun.textContent = "Pause";
+    els.btnRun.classList.add("is-running");
+    startTimer();
+  }
+
+  function renderSidebar() {
+    const visible =
+      state.filter === "all" ? ALGORITHMS : ALGORITHMS.filter((a) => a.category === state.filter);
+
+    els.algoCount.textContent = String(visible.length);
+    els.algoList.innerHTML = "";
+
+    for (const algo of visible) {
+      const li = doc.createElement("li");
+      const btn = doc.createElement("button");
+      btn.type = "button";
+      btn.className = "algo-btn" + (algo.id === state.selectedId ? " is-selected" : "");
+      btn.innerHTML = `<span>${algo.title}</span><span class="algo-meta">${algo.complexity.avg}</span>`;
+      btn.addEventListener("click", () => {
+        state.selectedId = algo.id;
+        renderSidebar();
+        loadActiveTrace();
+      });
+      li.appendChild(btn);
+      els.algoList.appendChild(li);
+    }
   }
 
   for (const chip of els.filterChips) {
@@ -218,35 +358,91 @@ function initVisualizerApp(doc) {
         state.selectedId = visible[0].id;
       }
       renderSidebar();
-      renderActiveAlgorithm();
+      loadActiveTrace();
     });
   }
 
   els.speedSlider.addEventListener("input", () => {
     state.speed = Number(els.speedSlider.value);
     els.speedLabel.textContent = SPEED_LABELS[state.speed] || "1.0x";
+    if (state.timerId !== null) {
+      startTimer();
+    }
   });
 
-  els.btnSample.addEventListener("click", () => {
-    state.sampleBars = randomBars(12);
-    renderActiveAlgorithm();
-    els.statusBanner.textContent = "Generated a fresh 12-element sample.";
-  });
+  function regenerateSample() {
+    state.sampleBars = sortingEngine
+      ? sortingEngine.buildSample(state.size, state.preset)
+      : randomBars(state.size);
+    loadActiveTrace();
+  }
+
+  els.btnSample.addEventListener("click", regenerateSample);
+
+  if (els.presetSelect) {
+    els.presetSelect.addEventListener("change", () => {
+      state.preset = els.presetSelect.value;
+      regenerateSample();
+    });
+  }
+
+  if (els.sizeSelect) {
+    els.sizeSelect.addEventListener("change", () => {
+      state.size = Number(els.sizeSelect.value) || 12;
+      regenerateSample();
+    });
+  }
 
   els.btnReset.addEventListener("click", () => {
-    renderActiveAlgorithm();
+    stopPlayback();
+    if (isSortingActive() && state.frames.length) {
+      state.stepIndex = 0;
+      renderSortingFrame(state.frames[0]);
+    } else {
+      loadActiveTrace();
+    }
   });
 
-  const notifyUpcoming = (action) => {
-    const algo = getSelected();
-    els.statusBanner.textContent = `${action} selected for ${algo.title} (${SPEED_LABELS[state.speed]}). Playback engine lands in S9–S11.`;
-  };
+  els.btnRun.addEventListener("click", toggleRun);
 
-  els.btnRun.addEventListener("click", () => notifyUpcoming("Run"));
-  els.btnStep.addEventListener("click", () => notifyUpcoming("Single step"));
+  els.btnStep.addEventListener("click", () => {
+    if (!isSortingActive()) {
+      const algo = getSelected();
+      els.statusBanner.textContent = `Single step selected for ${algo.title}. Walkthrough lands in S10–S11.`;
+      return;
+    }
+    stopPlayback();
+    if (state.stepIndex < state.frames.length - 1) {
+      state.stepIndex++;
+      renderSortingFrame(state.frames[state.stepIndex]);
+    }
+  });
+
+  if (els.btnBack) {
+    els.btnBack.addEventListener("click", () => {
+      if (!isSortingActive()) return;
+      stopPlayback();
+      if (state.stepIndex > 0) {
+        state.stepIndex--;
+        renderSortingFrame(state.frames[state.stepIndex]);
+      }
+    });
+  }
+
+  if (els.progressTrack) {
+    els.progressTrack.addEventListener("click", (evt) => {
+      if (!isSortingActive() || state.frames.length <= 1) return;
+      const rect = els.progressTrack.getBoundingClientRect();
+      if (!rect.width) return;
+      const ratio = Math.max(0, Math.min(1, (evt.clientX - rect.left) / rect.width));
+      stopPlayback();
+      state.stepIndex = Math.round(ratio * (state.frames.length - 1));
+      renderSortingFrame(state.frames[state.stepIndex]);
+    });
+  }
 
   renderSidebar();
-  renderActiveAlgorithm();
+  loadActiveTrace();
 }
 
 if (typeof document !== "undefined") {
@@ -254,5 +450,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { ALGORITHMS, SPEED_LABELS, randomBars, initVisualizerApp };
+  module.exports = { ALGORITHMS, SPEED_LABELS, SPEED_DELAYS, randomBars, initVisualizerApp };
 }
